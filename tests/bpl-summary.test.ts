@@ -8,7 +8,7 @@ const card = (view: string, id: string, extra: Record<string, string> = {}) => s
 
 describe('entity-specific BPL summaries', () => {
   it('counts player appearances once per match and separates Single from Duo', () => {
-    const summary = playerSummary('O4MA.', data.matches);
+    const summary = playerSummary('O4MA.', data.matches.filter(m=>m.season<6));
     expect(summary).toEqual({ matches: 20, wins: 10, draws: 0, losses: 4, songs: 14, rate: 71, firsts: 21, duoSongs: 38 });
     const player = card('player', 'O4MA.');
     expect(player.entity?.kind).toBe('player');

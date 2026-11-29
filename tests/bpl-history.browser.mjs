@@ -731,7 +731,7 @@ async function checkSeasonStandings(label,viewport){
     await target.goto(base+'/bpl/s?view=s6');await readyOn(target,'s6');
     const pending=target.locator('.season-results[data-season="6"]');
     assert.equal(await pending.locator('h2').innerText(),'S6の順位・成績');
-    assert.match(await pending.innerText(),/開幕前/);assert.match(await pending.innerText(),/順位未確定/);assert.equal(await pending.locator('.standings-table').count(),0);
+    assert.match(await pending.innerText(),/開催中/);assert.match(await pending.innerText(),/結果は非表示/);assert.equal(await pending.locator('.standings-table').count(),0);
     assert.deepEqual((await pending.locator('.pending-teams a').evaluateAll(nodes=>nodes.map(n=>n.hash.replace('#team/','')))).sort(),[...current].sort());
     await noOverflow();await pending.scrollIntoViewIfNeeded();await screenshot(pending,label+'-standings-6');
     await pending.locator('.pending-teams a').first().click();await readyOn(target,'team');await target.goBack();await readyOn(target,'s6');assert.equal(await pending.count(),1);
