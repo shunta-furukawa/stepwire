@@ -16,7 +16,7 @@ function seasonLogo(n, cls = '', variant = 'badge') {
 }
 function seasonRail(selected = 'all') {
   const check = '<span class="season-check" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m5 10 3 3 7-7" stroke="currentColor" stroke-width="2"/></svg></span>';
-  return `<div class="season-rail-heading"><button type="button" class="season-all ${selected === 'all' ? 'active' : ''}" data-season="all" aria-pressed="${selected === 'all'}">全シーズン <span>64試合</span></button><span class="season-scroll-hint">横にスクロール →</span></div><div class="season-rail" aria-label="シーズンを選択">${Object.entries(seasonDesigns).map(([n, design]) => {
+  return `<div class="season-rail-heading"><button type="button" class="season-all ${selected === 'all' ? 'active' : ''}" data-season="all" aria-pressed="${selected === 'all'}">全シーズン <span>${D.matches.length}試合</span></button><span class="season-scroll-hint">横にスクロール →</span></div><div class="season-rail" aria-label="シーズンを選択">${Object.entries(seasonDesigns).map(([n, design]) => {
     const active = String(selected) === n;
     const tag = n === '6' ? 'a' : 'button';
     const action = n === '6' ? `href="#s6"${active ? ' aria-current="page"' : ''}` : `type="button" data-season="${n}" aria-pressed="${active}"`;
@@ -54,7 +54,12 @@ function seasonResults(season) {
     return `<button type="button" data-season="${n}" class="season-winner" style="${teamVars(id)}">${seasonLogo(n)}<small>${n===0?'エキシビション優勝':'優勝'}</small><strong>${esc(team(id).name)}</strong><span>全チームの結果を見る →</span></button>`;
   }).join('')}</div></section>`;
   const n=Number(season),record=Standings.seasonStandings[n];
-  if(n===6)return `<section class="season-results season-pending" data-season="6" aria-labelledby="season-results-title"><div class="section-head"><h2 id="season-results-title">S6の順位・成績</h2><span class="badge">開幕前</span></div><p class="pending-title">順位未確定</p><p class="small-note">出場予定の${s6Teams().length}チーム。試合が始まる前のため、順位・勝点はありません。</p><div class="pending-teams">${s6Teams().map(id=>`<a href="#team/${id}" style="${teamVars(id)}">${logo(id,6)}</a>`).join('')}</div>${external(S6.rosterSource,'公式ドラフト結果','standings-source')}</section>`;
+  if(n===6){
+    const show=D.matches.some(m=>m.season===6)&&typeof s6SessionPrefs!=='undefined'&&!s6SessionPrefs.hideResults;
+    const standings=S6.standings;
+    if(!show||!standings)return `<section class="season-results season-pending" data-season="6" aria-labelledby="season-results-title"><div class="section-head"><h2 id="season-results-title">S6の順位・成績</h2><span class="badge">開催中</span></div><p class="pending-title">${standings?'結果は非表示':'順位未確認'}</p><p class="small-note">参加${s6Teams().length}チーム。S6の順位・勝点は結果表示設定に従います。</p><div class="pending-teams">${s6Teams().map(id=>`<a href="#team/${id}" style="${teamVars(id)}">${logo(id,6)}</a>`).join('')}</div>${external(S6.rosterSource,'公式ドラフト結果','standings-source')}</section>`;
+    return `<section class="season-results" data-season="6" aria-labelledby="season-results-title"><div class="section-head"><h2 id="season-results-title">S6の順位・成績</h2><span class="badge">開催中</span></div><div class="standings-heading"><h3>レギュラーステージ順位</h3>${external(standings.source,'公式順位表 ↗','standings-source')}</div><p class="small-note">公式確認日：${esc(standings.asOf)}。未対戦5チームは同順位。</p><div class="standings-groups"><div class="standings-group"><table class="standings-table"><caption>DDR レギュラーステージ</caption><thead><tr><th scope="col">順位</th><th scope="col">チーム</th><th scope="col">勝点</th><th scope="col">勝–分–敗</th><th scope="col">pt</th></tr></thead><tbody>${standings.rows.map(row=>`<tr class="standings-row" data-team="${row.team}" style="${teamVars(row.team)}"><td class="standing-rank">${row.rank}</td><th scope="row"><a href="#team/${row.team}">${esc(teamName(row.team,6))}</a></th><td class="standing-points">${row.value}</td><td class="standing-record">${row.wins}–${row.draws}–${row.losses}</td><td>${row.points}</td></tr>`).join('')}</tbody></table></div></div></section>`;
+  }
   if(!record)return '';
   const finishes=Standings.tournamentFinishes(D,n),final=D.matches.find(m=>m.season===n&&m.stage==='final'),winner=final.points[0]>final.points[1]?0:1;
   return `<section class="season-results" data-season="${n}" aria-labelledby="season-results-title"><div class="section-head"><h2 id="season-results-title">${seasonLabel(n)}の順位・成績</h2><span class="badge">${n===0?'エキシビション':'全日程終了'}</span></div>

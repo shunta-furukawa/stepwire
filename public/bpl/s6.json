@@ -1,10 +1,88 @@
 {
-  "checkedAt": "2026-10-04",
+  "checkedAt": "2026-11-29",
   "launchDate": "2026-11-25",
   "launchScope": "BPL S6 全体の配信開始",
   "source": "https://www.konami.com/arcadegames/corporate/ja/news/release/2026/1002/",
   "scheduleSource": "https://p.eagate.573.jp/game/bpl/season6/schedule/index.html",
   "rosterSource": "https://p.eagate.573.jp/game/bpl/season6/draft/index.html",
   "ruleSource": "https://p.eagate.573.jp/game/bpl/season6/ddr/about/regulation.html",
-  "fixtures": []
+  "fixtures": [
+    {
+      "teams": [
+        "gigo",
+        "leisure_land"
+      ],
+      "date": "2026-12-02 20:00 JST",
+      "source": "https://p.eagate.573.jp/game/bpl/season6/game/regular/1202.html"
+    }
+  ],
+  "standings": {
+    "source": "https://p.eagate.573.jp/game/bpl/season6/ranking/index.html",
+    "asOf": "2026-11-26",
+    "rows": [
+      {
+        "team": "round1",
+        "rank": 1,
+        "value": 3,
+        "wins": 1,
+        "draws": 0,
+        "losses": 0,
+        "points": 15
+      },
+      {
+        "team": "taitostation_tradz",
+        "rank": 2,
+        "value": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 1,
+        "points": 8
+      },
+      {
+        "team": "apina_vrames",
+        "rank": 3,
+        "value": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "points": 0
+      },
+      {
+        "team": "gigo",
+        "rank": 3,
+        "value": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "points": 0
+      },
+      {
+        "team": "game_panic",
+        "rank": 3,
+        "value": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "points": 0
+      },
+      {
+        "team": "silkhat",
+        "rank": 3,
+        "value": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "points": 0
+      },
+      {
+        "team": "leisure_land",
+        "rank": 3,
+        "value": 0,
+        "wins": 0,
+        "draws": 0,
+        "losses": 0,
+        "points": 0
+      }
+    ]
+  }
 }
