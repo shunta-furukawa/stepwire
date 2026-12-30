@@ -8,15 +8,6 @@ name: Collect news
 # rate-limited source must never be able to hold up the website.
 
 on:
-  schedule:
-    # Every 4 hours, offset off the hour so the run does not collide with the
-    # top-of-hour spike on GitHub's shared runners.
-    #
-    # Cron is UTC. These are 07:10, 11:10, 15:10, 19:10, 23:10 and 03:10 JST
-    # (UTC+9) — a morning check, a lunchtime check, an evening check, and a
-    # late-night one that catches announcements made at the Japanese end of day.
-    - cron: '10 22,2,6,10,14,18 * * *'
-
   workflow_dispatch:
     inputs:
       sources:
