@@ -631,7 +631,8 @@ async function checkSeasonStandings(label,viewport){
   const openSeason=async season=>{await target.goto(base+'/bpl/s?view=seasons&season='+season);await readyOn(target,'seasons');};
   const chooseSeason=async season=>{await target.locator(`button.season-button[data-season="${season}"]`).click();await target.waitForURL(url=>url.searchParams.get('season')===String(season));await readyOn(target,'seasons');};
   const noOverflow=async()=>assert.equal(await target.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,label+' season page must not overflow');
-  const checkCards=async(season,team='all',stage='all')=>assert.deepEqual(await target.locator('#season-matches .match-card').evaluateAll(nodes=>nodes.map(n=>n.dataset.match)),data.matches.filter(m=>(season==='all'||m.season===Number(season))&&(team==='all'||m.teams.includes(team))&&(stage==='all'||m.stage===stage)).reverse().map(m=>m.id));
+  // This fresh browser context hides S6 scores by default, including in the all-season archive.
+  const checkCards=async(season,team='all',stage='all')=>assert.deepEqual(await target.locator('#season-matches .match-card').evaluateAll(nodes=>nodes.map(n=>n.dataset.match)),data.matches.filter(m=>m.season!==6&&(season==='all'||m.season===Number(season))&&(team==='all'||m.teams.includes(team))&&(stage==='all'||m.stage===stage)).reverse().map(m=>m.id));
   const checkButtons=async participants=>{
     const visible=['all',...Object.keys(data.teams).filter(id=>participants.includes(id))];
     assert.deepEqual(await target.locator('.season-team-filters button[data-team-filter]').evaluateAll(nodes=>nodes.map(node=>node.dataset.teamFilter)),visible);
