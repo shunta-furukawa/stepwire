@@ -71,7 +71,7 @@ describe('season outcome markup', () => {
   });
   it('shows S6 as unranked and ZERO as exhibition without a false league-wide ranking', () => {
     const upcoming=renderer().render('seasonResults(6)');
-    expect(upcoming).toContain('開幕前');expect(upcoming).toContain('順位未確定');expect(upcoming).not.toContain('standings-table');
+    expect(upcoming).toContain('開催中');expect(upcoming).toContain('結果は非表示');expect(upcoming).not.toContain('standings-table');
     expect((upcoming.match(/href="#team\//g)||[])).toHaveLength(7);
     expect(renderer().render('seasonResults(0)')).toContain('エキシビション');
     expect((renderer().render('seasonResults(2)').match(/<table/g)||[])).toHaveLength(2);

@@ -53,7 +53,7 @@ describe('BPL approved four-color jacket dataset', () => {
     expect(palettes.quadrants).toEqual(quadrants);
     expect(jackets.QUADRANTS).toEqual(quadrants);
     expect(Object.isFrozen(jackets.QUADRANTS)).toBe(true);
-    const archiveTitles = new Set(data.matches.flatMap(m => m.battles.flatMap(b => b.songs.map(s => s.name))));
+    const archiveTitles = new Set(data.matches.filter(m=>m.season<6).flatMap(m => m.battles.flatMap(b => b.songs.map(s => s.name))));
     expect(archiveTitles.size).toBe(213);
     expect(Object.keys(songs)).toHaveLength(213);
     expect([...archiveTitles].filter(name => !Object.hasOwn(songs, name)).sort()).toEqual([]);

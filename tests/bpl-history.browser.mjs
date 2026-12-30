@@ -501,7 +501,8 @@ async function checkRoundPoints(label,viewport){
   const ctx=await browser.newContext({viewport,isMobile:label!=='desktop',hasTouch:label!=='desktop',deviceScaleFactor:1,serviceWorkers:'block'});
   trackImages(ctx);const target=await ctx.newPage();target.on('pageerror',error=>errors.push(error.message));
   try{
-    await target.goto(base+'/bpl/s?view=seasons');await readyOn(target,'seasons');
+    // Opt in to every result so the round checks cover S6 too.
+    await target.goto(base+'/bpl/s?view=seasons&hideResults=0');await readyOn(target,'seasons');
     for(const match of data.matches){
       const card=target.locator(`.match-card[data-match="${match.id}"]`),rows=card.locator('.match-battle-row');
       assert.equal(await rows.count(),match.battles.length);
@@ -631,7 +632,8 @@ async function checkSeasonStandings(label,viewport){
   const openSeason=async season=>{await target.goto(base+'/bpl/s?view=seasons&season='+season);await readyOn(target,'seasons');};
   const chooseSeason=async season=>{await target.locator(`button.season-button[data-season="${season}"]`).click();await target.waitForURL(url=>url.searchParams.get('season')===String(season));await readyOn(target,'seasons');};
   const noOverflow=async()=>assert.equal(await target.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,label+' season page must not overflow');
-  const checkCards=async(season,team='all',stage='all')=>assert.deepEqual(await target.locator('#season-matches .match-card').evaluateAll(nodes=>nodes.map(n=>n.dataset.match)),data.matches.filter(m=>(season==='all'||m.season===Number(season))&&(team==='all'||m.teams.includes(team))&&(stage==='all'||m.stage===stage)).reverse().map(m=>m.id));
+  // This fresh browser context hides S6 scores by default, including in the all-season archive.
+  const checkCards=async(season,team='all',stage='all')=>assert.deepEqual(await target.locator('#season-matches .match-card').evaluateAll(nodes=>nodes.map(n=>n.dataset.match)),data.matches.filter(m=>m.season!==6&&(season==='all'||m.season===Number(season))&&(team==='all'||m.teams.includes(team))&&(stage==='all'||m.stage===stage)).reverse().map(m=>m.id));
   const checkButtons=async participants=>{
     const visible=['all',...Object.keys(data.teams).filter(id=>participants.includes(id))];
     assert.deepEqual(await target.locator('.season-team-filters button[data-team-filter]').evaluateAll(nodes=>nodes.map(node=>node.dataset.teamFilter)),visible);
@@ -731,7 +733,7 @@ async function checkSeasonStandings(label,viewport){
     await target.goto(base+'/bpl/s?view=s6');await readyOn(target,'s6');
     const pending=target.locator('.season-results[data-season="6"]');
     assert.equal(await pending.locator('h2').innerText(),'S6の順位・成績');
-    assert.match(await pending.innerText(),/開幕前/);assert.match(await pending.innerText(),/順位未確定/);assert.equal(await pending.locator('.standings-table').count(),0);
+    assert.match(await pending.innerText(),/開催中/);assert.match(await pending.innerText(),/結果は非表示/);assert.equal(await pending.locator('.standings-table').count(),0);
     assert.deepEqual((await pending.locator('.pending-teams a').evaluateAll(nodes=>nodes.map(n=>n.hash.replace('#team/','')))).sort(),[...current].sort());
     await noOverflow();await pending.scrollIntoViewIfNeeded();await screenshot(pending,label+'-standings-6');
     await pending.locator('.pending-teams a').first().click();await readyOn(target,'team');await target.goBack();await readyOn(target,'s6');assert.equal(await pending.count(),1);

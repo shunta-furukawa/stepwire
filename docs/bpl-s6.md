@@ -21,3 +21,11 @@ S6登録選手の4×4表は、過去所属を横断してS2・S4・S5の個人EX
 表の専用URLは`/bpl/s?view=matrix&previewA=round1&previewB=gigo&matrixCategory=GOLD`。専用OGは同じ条件の表を1200×630で生成。画像プレビュー内では対応ブラウザのWeb Share files APIでPNGを共有でき、未対応の場合は画像を開いて保存する。集計データ・ルールの自動更新は行わない。
 
 勝率50%は無彩色、50%超は緑、50%未満は赤系。表・カテゴリ詳細・共有画像で共通の色関数を使用する。
+
+## 2026-11-29: 開幕戦の収録
+
+11/25 ROUND1 vs TAITO STATION Tradz (15–8)、Single 4曲のEX SCOREとDuo 2曲のペア得点を公式試合結果から転記。Duo個人EX SCORE、難易度、選曲元、カード使用、個別配信URLは取得できた公式テキストから確認できなかったため未収録。順位は公式順位表の第1試合終了時点、未対戦5チームは同率3位。12/2 GiGO vs LEISURELANDを今後の対戦カードに追加。結果非表示設定は順位にも適用。新規曲の未確認配色は音符フォールバックを使う。
+
+- https://p.eagate.573.jp/game/bpl/season6/game/regular/1125.html
+- https://p.eagate.573.jp/game/bpl/season6/game/regular/1202.html
+- https://p.eagate.573.jp/game/bpl/season6/ranking/index.html

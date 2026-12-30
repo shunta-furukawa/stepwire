@@ -3,7 +3,7 @@ import { shareModel, escapeHtml } from '../lib/bpl/share';
 import data from '../public/bpl/data.json';
 
 describe('BPL shared cards',()=>{
- it('validates every match and keeps official points',()=>{for(const m of data.matches){const c=shareModel(new URLSearchParams({view:'match',id:m.id}));expect(c.score).toBe(m.points.join(' — '));expect(c.metric).toContain(m.date)}});
+ it('validates every match and keeps official points',()=>{for(const m of data.matches){const c=shareModel(new URLSearchParams({view:'match',id:m.id}));expect(c.score).toBe(m.season===6?'結果は非表示':m.points.join(' — '));expect(c.metric).toContain(m.date)}});
  it('preserves existing round targets and drops invalid or unrelated targets',()=>{
    for(const m of data.matches)for(const battle of m.battles)expect(shareModel(new URLSearchParams({view:'match',id:m.id,round:String(battle.number)})).params.get('round')).toBe(String(battle.number));
    for(const round of ['0','999','-1','1.5','01','<script>'])expect(shareModel(new URLSearchParams({view:'match',id:'s4-final',round})).params.has('round')).toBe(false);
