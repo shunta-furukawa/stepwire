@@ -88,9 +88,10 @@ describe('entity-specific BPL summaries', () => {
   });
 
   it('respects the caller’s result scope if future S6 matches are added', () => {
-    const future = structuredClone(data.matches.find(m => m.teams.includes('round1'))!);
+    const hidden = data.matches.filter(m => m.season !== 6);
+    const future = structuredClone(hidden.find(m => m.teams.includes('round1'))!);
     future.id = 's6-test';future.season = 6;
-    const visible = [...data.matches, future], hidden = visible.filter(m => m.season !== 6);
+    const visible = [...hidden, future];
     expect(teamSummary('round1', visible).matches).toBe(teamSummary('round1', hidden).matches + 1);
     const participant = future.battles[0]!.players[0]![0]!;
     expect(playerSummary(participant, visible).matches).toBe(playerSummary(participant, hidden).matches + 1);

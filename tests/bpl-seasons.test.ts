@@ -2,11 +2,12 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
+import data from '../public/bpl/data.json';
 import artwork from '../docs/bpl-original-seasons.json';
 
 const script = readFileSync('public/bpl/seasons.js', 'utf8');
 const esc = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] ?? char);
-const ctx = vm.createContext({ esc, seasonLabel: (n: unknown) => Number(n) === 0 ? 'ZERO' : `S${n}` });
+const ctx = vm.createContext({ D: data, esc, seasonLabel: (n: unknown) => Number(n) === 0 ? 'ZERO' : `S${n}` });
 vm.runInContext(`${script};this.api={seasonLogo,seasonRail,seasonDesigns};`, ctx);
 const api = ctx.api as {
   seasonLogo: (season: number | string, cls?: string, variant?: string) => string;
