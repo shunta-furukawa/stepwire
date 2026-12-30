@@ -501,7 +501,8 @@ async function checkRoundPoints(label,viewport){
   const ctx=await browser.newContext({viewport,isMobile:label!=='desktop',hasTouch:label!=='desktop',deviceScaleFactor:1,serviceWorkers:'block'});
   trackImages(ctx);const target=await ctx.newPage();target.on('pageerror',error=>errors.push(error.message));
   try{
-    await target.goto(base+'/bpl/s?view=seasons');await readyOn(target,'seasons');
+    // Opt in to every result so the round checks cover S6 too.
+    await target.goto(base+'/bpl/s?view=seasons&hideResults=0');await readyOn(target,'seasons');
     for(const match of data.matches){
       const card=target.locator(`.match-card[data-match="${match.id}"]`),rows=card.locator('.match-battle-row');
       assert.equal(await rows.count(),match.battles.length);
